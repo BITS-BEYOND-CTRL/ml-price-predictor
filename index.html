@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ML Price <em>Predictor</em> — Nilesh Bugalia</title><meta name="description" content="A real linear-regression model in your browser: train on data, predict, measure error.">
+<style>*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#070707;color:#fff}
+header{padding:56px 6vw 20px}h1{font-size:clamp(2.6rem,8vw,6rem);line-height:.9;margin:.1em 0;letter-spacing:-.04em}h1 em{color:#ff1e1e;font-style:normal}
+p{color:#aaa;max-width:680px;line-height:1.6}main{padding:20px 6vw 70px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{background:#111;border:1px solid #262626;border-radius:20px;padding:24px}.card:hover{border-color:#ff1e1e}
+input,select,button{width:100%;padding:13px;border-radius:12px;border:1px solid #333;background:#0b0b0b;color:#fff;margin:6px 0}
+button{background:#ff1e1e;border:0;font-weight:800;cursor:pointer}b.big{font-size:2.2rem}small{color:#888}li{margin:8px 0;color:#ccc}
+.bar{height:10px;background:#222;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#ff1e1e}
+</style></head><body><header><small>NILESH BUGALIA · BIKANER</small><h1>ML Price <em>Predictor</em></h1><p>A real linear-regression model in your browser: train on data, predict, measure error.</p></header><main><section class="card"><h2>Train model</h2><p>Sample: house size (sq ft) → price (₹ lakh). Add your own points.</p>
+<input id="x" type="number" placeholder="Size sq ft"><input id="y" type="number" placeholder="Price ₹ lakh"><button onclick="addP()">Add data point</button>
+<p id="model"></p></section>
+<section class="card"><h2>Predict</h2><input id="px" type="number" placeholder="Size sq ft" value="1500"><button onclick="predict()">Predict price</button><b class="big" id="out">—</b></section>
+<section class="card"><h2>How it works</h2><p>Least-squares linear regression finds the best-fit line. R² shows how well size explains price. More clean data = better model.</p><div class="bar"><i id="r2bar" style="width:0%"></i></div><p id="r2"></p></section></main>
+<script>const $=id=>document.getElementById(id);let pts=JSON.parse(localStorage.getItem('ml-pts')||'[[600,32],[800,44],[1000,55],[1200,67],[1500,84],[1800,99],[2200,124]]');
+let m=0,b=0;function train(){const n=pts.length,sx=pts.reduce((s,p)=>s+p[0],0),sy=pts.reduce((s,p)=>s+p[1],0),sxy=pts.reduce((s,p)=>s+p[0]*p[1],0),sxx=pts.reduce((s,p)=>s+p[0]*p[0],0);
+m=(n*sxy-sx*sy)/(n*sxx-sx*sx);b=(sy-m*sx)/n;const mean=sy/n,ssTot=pts.reduce((s,p)=>s+(p[1]-mean)**2,0),ssRes=pts.reduce((s,p)=>s+(p[1]-(m*p[0]+b))**2,0),r2=1-ssRes/ssTot;
+$('model').innerHTML=`Model: price = ${m.toFixed(4)} × size + ${b.toFixed(2)}<br>${n} data points`;$('r2').textContent='R² = '+r2.toFixed(3);$('r2bar').style.width=Math.max(0,r2*100)+'%'}
+function addP(){const x=+$('x').value,y=+$('y').value;if(!x||!y)return;pts.push([x,y]);localStorage.setItem('ml-pts',JSON.stringify(pts));train();predict()}
+function predict(){const x=+$('px').value;$('out').textContent='₹'+(m*x+b).toFixed(1)+' lakh'}train();predict();</script></body></html>
