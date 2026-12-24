@@ -1,13 +1,13 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ML Price <em>Predictor</em> — Nilesh Bugalia</title><meta name="description" content="A real linear-regression model in your browser: train on data, predict, measure error.">
-<style>*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#070707;color:#fff}
-header{padding:56px 6vw 20px}h1{font-size:clamp(2.6rem,8vw,6rem);line-height:.9;margin:.1em 0;letter-spacing:-.04em}h1 em{color:#ff1e1e;font-style:normal}
+<style>*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#050d14;color:#fff}
+header{padding:56px 6vw 20px}h1{font-size:clamp(2.6rem,8vw,6rem);line-height:.9;margin:.1em 0;letter-spacing:-.04em}h1 em{color:#00d4ff;font-style:normal}
 p{color:#aaa;max-width:680px;line-height:1.6}main{padding:20px 6vw 70px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.card{background:#111;border:1px solid #262626;border-radius:20px;padding:24px}.card:hover{border-color:#ff1e1e}
+.card{background:#111;border:1px solid #262626;border-radius:20px;padding:24px}.card:hover{border-color:#00d4ff}
 input,select,button{width:100%;padding:13px;border-radius:12px;border:1px solid #333;background:#0b0b0b;color:#fff;margin:6px 0}
-button{background:#ff1e1e;border:0;font-weight:800;cursor:pointer}b.big{font-size:2.2rem}small{color:#888}li{margin:8px 0;color:#ccc}
-.bar{height:10px;background:#222;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#ff1e1e}
-</style></head><body><header><small>NILESH BUGALIA · BIKANER</small><h1>ML Price <em>Predictor</em></h1><p>A real linear-regression model in your browser: train on data, predict, measure error.</p></header><main><section class="card"><h2>Train model</h2><p>Sample: house size (sq ft) → price (₹ lakh). Add your own points.</p>
+button{background:#00d4ff;border:0;font-weight:800;cursor:pointer}b.big{font-size:2.2rem}small{color:#888}li{margin:8px 0;color:#ccc}
+.bar{height:10px;background:#222;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#00d4ff}
+</style></head><body><header><small>NILESH BUGALIA · BIKANER</small><h1>ML Price <em>Predictor</em></h1><p>A real linear-regression model in your browser: train on data, predict, measure error.</p><p><small>Theme · Neural cyan</small></p></header><main><section class="card"><h2>Train model</h2><p>Sample: house size (sq ft) → price (₹ lakh). Add your own points.</p>
 <input id="x" type="number" placeholder="Size sq ft"><input id="y" type="number" placeholder="Price ₹ lakh"><button onclick="addP()">Add data point</button>
 <p id="model"></p></section>
 <section class="card"><h2>Predict</h2><input id="px" type="number" placeholder="Size sq ft" value="1500"><button onclick="predict()">Predict price</button><b class="big" id="out">—</b></section>
