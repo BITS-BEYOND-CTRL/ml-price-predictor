@@ -1,5 +1,7 @@
 # ML Price <em>Predictor</em>
 
+> 🌐 **Live website:** [https://bits-beyond-ctrl.github.io/ml-price-predictor/](https://bits-beyond-ctrl.github.io/ml-price-predictor/) — quick look, no install needed.
+
 A real linear-regression model in your browser: train on data, predict, measure error.
 
 Built by **Nilesh Bugalia**. Private by design: data stays in your browser (localStorage), no account, no tracking.
